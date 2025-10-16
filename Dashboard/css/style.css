@@ -1,0 +1,365 @@
+
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --muted: #9aa6b2;
+  --accent: #2c89f4;
+}
+
+body {
+  background: var(--bg);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+  color: #213547;
+}
+
+.app-container {
+  min-height: 100vh;
+  padding: 26px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+#menu-toggle {
+  border: none;
+  background: transparent;
+  color: #6b7785;
+  font-size: 1.3rem;
+}
+
+/* Desktop Tabs */
+.tabs .nav-link {
+  color: #6b7785;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.tabs .nav-link.active,
+.tabs .nav-link:hover {
+  color: var(--accent);
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 15px;
+  overflow: hidden;
+  display: none;
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  opacity: 0;
+}
+.mobile-menu.show {
+  display: block;
+  transform: scaleY(1);
+  opacity: 1;
+}
+.mobile-menu .nav-link {
+  color: #6b7785;
+  padding: 8px 16px;
+}
+.mobile-menu .nav-link.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.card-area {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(22, 42, 78, 0.06);
+}
+
+.search-input {
+  background: #f6f9fc;
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #eef3f8;
+}
+
+.form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.table-scroll {
+  max-height: 410px;
+  overflow-x: auto;
+  overflow-y: auto;
+  position: relative;
+  border-radius: 8px;
+}
+
+.issues-table {
+  min-width: 1200px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.issues-table thead th {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 10;
+  border-bottom: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.issues-table tbody tr {
+  border-bottom: 1px solid #eef2f6;
+}
+
+.issue-code {
+  font-weight: 700;
+  color: #213547;
+}
+
+.title-col {
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.issues-table th:nth-child(1),
+.issues-table td:nth-child(1) {
+  position: sticky;
+  left: 0;
+  background: #fff;
+  z-index: 11;
+}
+
+.issues-table th:nth-child(2),
+.issues-table td:nth-child(2) {
+  position: sticky;
+  left: 60px;
+  background: #fff;
+  z-index: 11;
+}
+
+.issues-table th:nth-child(3),
+.issues-table td:nth-child(3) {
+  position: sticky;
+  left: 115px;
+  background: #fff;
+  z-index: 11;
+}
+
+
+.issues-table td:nth-child(3)::after,
+.issues-table th:nth-child(3)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.05), transparent);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #fff;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.pill.assigned {
+  background: #fff6e9;
+  color: #ff8a00;
+}
+.pill.fixed {
+  background: #e9fff0;
+  color: #0aa65d;
+}
+.pill.retset {
+  background: #f3f6ff;
+  color: #5865ff;
+}
+.pill.duplicate {
+  background: #f3f6ff;
+  color: #6c7bd6;
+}
+
+.priority.low {
+  background: #eef8ff;
+  color: #2c89f4;
+}
+.priority.medium {
+  background: #fff4e6;
+  color: #ff9b42;
+}
+.priority.high {
+  background: #fff1f1;
+  color: #ff4d6d;
+}
+
+.dropdown-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-list {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  z-index: 50;
+  background: #fff;
+  border: 1px solid #e0e6ed;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  list-style: none;
+  padding: 5px 0;
+  margin: 0;
+  min-width: 120px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-5px) scale(0.98);
+  transition: all 0.18s ease;
+}
+
+.dropdown-list.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.dropdown-list li {
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.15s ease;
+}
+
+.dropdown-list li:hover {
+  background: #f4f7fb;
+}
+
+
+.status-btn.assigned {
+  background: #fff6e9;
+  color: #ff8a00;
+}
+.status-btn.fixed {
+  background: #e9fff0;
+  color: #0aa65d;
+}
+.status-btn.retset {
+  background: #f3f6ff;
+  color: #5865ff;
+}
+.status-btn.duplicate {
+  background: #f3f6ff;
+  color: #6c7bd6;
+}
+
+.priority-btn.low {
+  background: #eef8ff;
+  color: #2c89f4;
+}
+.priority-btn.medium {
+  background: #fff4e6;
+  color: #ff9b42;
+}
+.priority-btn.high {
+  background: #fff1f1;
+  color: #ff4d6d;
+}
+
+.sidebar {
+  display: none;
+  top: 0;
+  right: -320px;
+  width: 320px;
+  height: 82vh;
+  background: #fff;
+  border-left: 1px solid #e0e6ed;
+  box-shadow: -2px 0 15px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+  transition: right 0.3s ease;
+  
+}
+
+.sidebar.show {
+  display: block;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+.sidebar-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Resizable Handle */
+.resize-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: ew-resize;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+.resize-handle:hover {
+  background: rgba(44, 137, 244, 0.15);
+}
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+@media (max-width: 991.98px) {
+  .sidebar {
+    width: 280px;
+  }
+  .sidebar.show {
+    right: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .app-container {
+    padding: 14px;
+  }
+  h5 {
+    font-size: 1rem;
+  }
+  .table-scroll {
+    max-height: 400px;
+  }
+  .search-input {
+    width: 100% !important;
+  }
+}
